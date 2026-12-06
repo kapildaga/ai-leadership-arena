@@ -30,10 +30,10 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("str-1a", "The platform-first sponsor", "The Chief Merchandising Officer of a 900-store retailer opens the meeting by asking which GenAI platform you'll standardise on. Nobody has yet agreed whether the goal is better assortment decisions, faster promotions or lower markdowns.", "What is your strongest opening?", [
-        ["We should select the market-leading platform quickly so we don't fall behind.", 10, "Speed without a defined problem leads to technology-led solutioning and shelfware."],
-        ["Let's start with the decision we want to improve, not the technology we want to deploy.", 100, "Redirects the room to business value without dismissing the sponsor's urgency."],
-        ["Let's run a bake-off of three platforms over the next quarter.", 45, "Better than picking blindly, but a bake-off still has no success criteria without a defined decision to improve."],
-        ["We can discuss the business problem after the pilot.", 0, "Reverses the logic: the pilot can't prove anything if the problem is undefined."]
+        ["Standardise on the market-leading platform now, so every merchandising team builds on the same foundation from day one.", 10, "Speed without a defined problem leads to technology-led solutioning and shelfware."],
+        ["Agree first which merchandising decision we most want to improve, then choose the platform that serves it best.", 100, "Redirects the room to business value without dismissing the sponsor's urgency."],
+        ["Run a structured bake-off of three platforms next quarter, scored on cost, security and ease of integration.", 45, "Better than picking blindly, but the scoring has no business criterion. Without a defined decision to improve, the 'winner' proves little."],
+        ["Launch a quick pilot on the platform the team knows best, and let the results show where the business value is.", 25, "Feels pragmatic, but a pilot can't prove value against a problem nobody has defined."]
       ], 0),
       mcq("str-1b", "Pilot euphoria", "A predictive-maintenance pilot on two production lines cut unplanned downtime by 30% over three weeks. The COO wants to commit to a 12-plant global rollout at next week's board meeting.", "Which response best protects both momentum and credibility?", [
         ["Take it to the board as a proven result and ask for funding for all 12 plants, with a central team ready to resolve issues as they arise.", 10, "Treats three weeks on two lines as proof. Older plants, other equipment and sensor quality will surface problems publicly, after the commitment."],
@@ -93,16 +93,16 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("val-1a", "The ownerless savings", "A warehouse-automation business case at a logistics company projects $4M in annual savings from AI-driven picking and slotting. When you ask who will deliver the savings, the room goes quiet; the warehouse operations director says they 'support' it.", "What do you say?", [
-        ["The value case needs an owner, not just a number.", 100, "Without an accountable owner, the savings are a forecast nobody is obliged to realise."],
-        ["Let's approve it and assign ownership in the next phase.", 10, "Ownership deferred is usually ownership avoided. Benefits quietly evaporate."],
-        ["Let's re-check the model's accuracy to firm up the number.", 30, "Accuracy matters, but a precise number with no owner is still an unowned number."],
-        ["My team will own the savings.", 20, "Well-intentioned, but the AI team rarely controls the headcount, process or budget that turns automation into savings."]
+        ["Approve the case now to keep momentum, and assign a benefits owner once the system is live.", 10, "Ownership deferred is usually ownership avoided. Benefits quietly evaporate."],
+        ["Stress-test the $4M figure with a sensitivity analysis before anyone signs, so the number is defensible.", 30, "Rigour matters, but a precise number with no owner is still an unowned number."],
+        ["Offer for the AI team to own delivery of the savings, since we understand the solution best.", 20, "Well-intentioned, but the AI team rarely controls the headcount, process or budget that turns automation into savings."],
+        ["Before approval, ask the operations director to carry the savings target in their own budget.", 100, "Without an accountable owner, the savings are a forecast nobody is obliged to realise."]
       ], 0),
       mcq("val-1b", "Deferred twice", "An AI markdown-optimisation initiative at a fashion retailer has been deferred for two budget cycles because 'other priorities were more urgent'. Excess markdowns and end-of-season write-offs are estimated at $600K a month.", "Which framing best reopens the decision?", [
         ["Resubmit the business case with a more conservative ROI estimate, so it's easier for the committee to approve this time.", 30, "A smaller number doesn't change why it keeps losing: the committee treats delay as free."],
         ["Propose a low-cost pilot in two categories, so the committee can say yes without a major budget commitment.", 50, "Lowers the barrier, but leaves the real comparison untouched. It can slip again as a 'nice to have'."],
         ["Ask the CEO to sponsor it directly, so it stops competing with other priorities in the budget process.", 15, "Uses hierarchy instead of a better argument. The case still doesn't stand on its own."],
-        ["Show what waiting has already cost, about $600K a month in avoidable markdowns, and compare the investment to that rather than to zero.", 100, "Converts inaction into a visible cost and changes the comparison from 'spend vs. no spend'."]
+        ["Show what each month of delay costs in avoidable markdowns (about $600K) and weigh the investment against that.", 100, "Converts inaction into a visible cost and changes the comparison from 'spend vs. no spend'."]
       ], 3),
       bw("val-2a", "Three pilots, one with proof", "At an e-commerce business, three AI pilots show strong technical results: dynamic pricing, a customer-churn model and a product-description generator. Only one (dynamic pricing) has demonstrated measurable margin improvement. The CFO wants ROI proof. All three sponsors want scale-up funding.", "Choose the BEST and the WORST move.", [
         ["Fund all three at scale; technical success suggests business value will follow.", "worst", "It conflates technical feasibility with value capture, which is exactly what CFOs distrust."],
@@ -156,13 +156,13 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("rig-1a", "Standard cases only", "A demand-forecasting model for a grocery chain performs well on regular, steady-selling products. It hasn't been tested on promotions, new launches or weather-sensitive lines, which are 8% of products but 35% of revenue.", "Best next step?", [
-        ["Deploy now and monitor average forecast accuracy.", 5, "Average accuracy will hide failures concentrated in the highest-revenue products, where stock-outs hurt most."],
-        ["Let's test the boundary conditions, not just the happy path, starting with the 8% of products that carry 35% of revenue.", 100, "Targets evaluation where the business consequence is concentrated."],
-        ["Assume the pilot results will generalise.", 0, "Hope is not a validation strategy."],
-        ["Exclude promotional and new products from the model permanently.", 45, "A reasonable interim guardrail, but 'permanently' gives up value without testing."]
+        ["Deploy across all products and monitor overall forecast accuracy weekly, retraining if it drops.", 10, "Average accuracy will hide failures concentrated in the highest-revenue products, where stock-outs hurt most."],
+        ["Deploy for regular lines only and keep promotions, launches and weather-sensitive lines on the current process for good.", 45, "A sensible interim guardrail, but 'for good' gives up a third of the revenue without ever testing it."],
+        ["Test the model on promotions, launches and weather-sensitive lines before go-live, since they carry 35% of revenue.", 100, "Targets evaluation where the business consequence is concentrated."],
+        ["Increase the training data from one year to three, so the model sees more promotions and seasonal peaks.", 30, "May help, but it's a fix for a problem you haven't measured yet. Test first, then decide what to change."]
       ], 1),
       mcq("rig-1b", "The 8% uplift", "At a telecom operator, your team reports that the new subscriber-churn model is '8% more accurate' than the old one. You learn it was tested on the last 3 months; the old model's figure comes from a 2-year-old report.", "What do you say?", [
-        ["Re-score the old model on the same recent three months, so both are compared on identical data before we report anything.", 100, "A fair baseline is what turns a claim into evidence."],
+        ["Re-score the old model on the same recent three months, so both are judged on identical data.", 100, "A fair baseline is what turns a claim into evidence."],
         ["Present the 8% uplift to the board, with a note that the baseline comes from an earlier report.", 20, "A footnote doesn't fix an apples-to-oranges comparison. You'd still be presenting it as a result."],
         ["Switch the headline metric to subscribers retained per month, since accuracy means little to the business.", 45, "A better business metric is worth having, but it dodges the immediate flaw: the comparison itself."],
         ["Ask the vendor who built the old model to confirm their original accuracy figure is still valid.", 15, "Outsources a basic check you should own, and an old figure on old data still isn't comparable."]
@@ -219,15 +219,15 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("ent-1a", "One standard to rule them all?", "Business units have different AI workflows (supply-chain planning agents, marketing content generation, HR employee self-service) but the CTO wants one mandated implementation for all.", "Most useful principle to propose?", [
-        ["Every unit must use exactly the same implementation.", 15, "Uniformity simplifies support but forces poor fits and drives teams to shadow AI."],
-        ["Consistency in principles matters more than uniformity in implementation.", 100, "Common guardrails (security, evaluation, observability) with fit-for-purpose solutions."],
-        ["Let each unit define its own standards.", 10, "Fragmentation: duplicated cost and uneven risk control."],
-        ["Pick the best unit's approach and copy it everywhere.", 35, "Better than nothing, but still uniformity by another name."]
+        ["Agree shared guardrails for security, evaluation and monitoring; let each unit choose what fits its workflow.", 100, "Consistency in principles, not uniformity in implementation: shared controls with fit-for-purpose solutions."],
+        ["Back the CTO's single implementation, since one stack is cheaper to support, easier to secure and simpler to hire for.", 15, "Uniformity simplifies support but forces poor fits and drives teams to shadow AI."],
+        ["Take the most mature unit's approach as the template and roll it out to the others.", 35, "Better than nothing, but still uniformity by another name."],
+        ["Let each unit set its own standards for now and consolidate once usage patterns are clearer.", 10, "Fragmentation: duplicated cost, uneven risk control, and consolidation gets harder every month."]
       ], 3),
       mcq("ent-1b", "Six pilots, no change", "At an industrial manufacturer, you have six successful AI pilots (quality inspection, procurement, field service and more), all celebrated in internal newsletters. Two years in, operating margin and order-to-delivery times haven't changed.", "What message do you bring to the executive team?", [
         ["The pilots work; what's missing is adoption. Let's run a communication campaign so business units understand and use them.", 25, "Treats a structural integration gap as an awareness problem."],
         ["Successful pilots aren't transformation. Let's pick the two with the biggest margin impact and rebuild those workflows around them.", 100, "Names the gap honestly and focuses on the integration work that creates value."],
-        ["Let's set up an AI centre of excellence to standardise tooling across all six pilots before we scale any of them.", 40, "Standardisation helps later, but it adds a layer before anything reaches core operations."],
+        ["Let's set up an AI centre of excellence to standardise tooling, data and governance across all six pilots before we scale any of them.", 40, "Standardisation helps later, but it adds a layer before anything reaches core operations."],
         ["Let's scale all six pilots across every plant at once, so the combined impact finally shows up in the numbers.", 15, "Spreads effort across six rollouts and repeats the problem at larger scale: activity without integration."]
       ], 4),
       bw("ent-2a", "Agent sprawl", "An audit finds 40+ AI agents built by sales, marketing and operations teams over 9 months, with no central inventory, inconsistent logging and three that can update customer records in the CRM.", "Choose the BEST and the WORST move.", [
@@ -282,16 +282,16 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("inf-1a", "The insistent stakeholder", "The Head of Procurement insists on a specific agentic framework for supplier negotiations before anyone has agreed whether the goal is lower unit cost, faster cycle time or reduced supplier risk.", "Strongest response?", [
-        ["We should be opinionated about the outcome, but open-minded about the approach.", 100, "Keeps conviction on what matters while keeping implementation evidence-led."],
-        ["The CTO should decide; technology is their domain.", 10, "Abdicates and leaves the outcome undefined."],
-        ["Let's select the framework and define value later.", 0, "Technology-first: value is an afterthought."],
-        ["Frankly, that framework is a poor choice.", 25, "May be true, but you've made it personal and lost the room."]
+        ["Refer the framework choice to the CTO's architecture board, since it's ultimately a technology decision.", 10, "Abdicates, and leaves the outcome undefined."],
+        ["Accept their framework to build goodwill, and shape the success measures once the pilot is under way.", 20, "Technology-first: value becomes an afterthought, and the goodwill fades when results are unclear."],
+        ["Agree the outcome with them first (unit cost, cycle time or supplier risk), then evaluate frameworks against it.", 100, "Opinionated about the outcome, open-minded about the approach: conviction where it matters, evidence for the rest."],
+        ["Share the evidence that this framework has struggled at other companies, and recommend a better-proven alternative instead.", 30, "May be right, but you're debating tools before agreeing goals, and the stakeholder will dig in."]
       ], 0),
       mcq("inf-1b", "The panic request", "After a rival airline's press release about its 'AI travel concierge', your CEO asks for 'a customer-facing GenAI chatbot live in 6 weeks'.", "Best response?", [
         ["Agree to six weeks, but limit the chatbot to FAQs so the risk to customers stays low.", 40, "Contains the risk, but commits to a solution before checking which customer problem the CEO is reacting to."],
         ["Commission a competitive analysis of the rival's concierge and come back in a month with options.", 25, "Thorough, but sounds slow and passive to an anxious CEO."],
         ["Explain that six weeks isn't realistic for a customer-facing system, and plan it properly for next year's roadmap.", 10, "A flat 'no' with a distant date undermines your influence."],
-        ["Pin down the customer problem first (rebooking, delays?), then bring a six-week plan for the fastest safe way to address it.", 100, "Respects the urgency while testing whether a chatbot is the right answer."]
+        ["Pin down the customer problem first (rebooking, delays?), then bring a six-week plan to address it safely.", 100, "Respects the urgency while testing whether a chatbot is the right answer."]
       ], 3),
       bw("inf-2a", "The client CTO's favourite", "You're advising a hospital network. The client CTO is strongly advocating a specific LLM platform for clinical documentation and patient scheduling. Business leaders are unsure about ROI and complexity. The meeting is turning into a vendor debate.", "Choose the BEST and the WORST move.", [
         ["Agree with the CTO; they're the client's technology authority.", "worst", "Sycophancy. You lose your independence and the business leaders' trust."],
@@ -345,13 +345,13 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("exe-1a", "Green milestones, red reality", "Your AI route-optimisation project for a delivery fleet has hit every development milestone, but it still can't access live telematics data and has no security approval. Go-live is in 5 weeks.", "What do you emphasise to the sponsor?", [
-        ["The project is on track; milestones are green.", 0, "Green milestones hide red dependencies, and this will surprise everyone in week 5."],
-        ["We need to manage dependencies, not just milestones. Here are the two that will decide go-live, and who owns each.", 100, "Shifts attention to what actually decides delivery, with owners."],
-        ["Add a daily status meeting.", 10, "More coordination, same blockers."],
-        ["Push go-live by a month to be safe.", 35, "Maybe needed, but without acting on the dependencies, the new date will slip too."]
+        ["Report that development is on track against every milestone, and note that a couple of integration items are still being worked through.", 5, "Green milestones hide red dependencies, and this will surprise everyone in week 5."],
+        ["Recommend moving go-live back a month now, to give the team breathing room for integration.", 35, "Maybe needed, but without acting on the dependencies, the new date will slip too."],
+        ["Set up a daily stand-up with IT and Security until go-live, so blockers are visible every day.", 20, "More visibility, same blockers. Nobody has been made accountable for clearing them."],
+        ["Flag telematics access and security approval as the two things that will decide go-live, and agree an owner and date for each.", 100, "Shifts attention to what actually decides delivery, with owners."]
       ], 0),
       mcq("exe-1b", "Three-week reviews", "Every architecture review takes about 3 weeks because nobody is sure who can approve what. The PMO proposes a weekly cross-team sync.", "Your response?", [
-        ["Add the weekly sync, but cap it at 30 minutes with a strict agenda so it doesn't become another drain.", 25, "A tighter meeting is still more coordination. The root cause, unclear authority, remains."],
+        ["Add the weekly sync, but cap it at 30 minutes with a strict agenda and clear actions, so it doesn't become another drain.", 25, "A tighter meeting is still more coordination. The root cause, unclear authority, remains."],
         ["Let teams skip review for low-risk changes and keep the full review for everything else.", 55, "Part of the right answer, but without defined decision rights 'low risk' becomes ad hoc."],
         ["Define who can approve what by risk tier, so most decisions are made by teams and only high-risk ones go to review.", 100, "Fixes the underlying problem: unclear decision rights."],
         ["Have the CTO chair the reviews, so decisions get made in the room rather than bouncing between teams.", 10, "Faster decisions in the room, but it creates a single bottleneck at the top."]
@@ -408,15 +408,15 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("ppl-1a", "Overloaded architects", "Your three senior architects are overloaded because every design decision escalates to them. Mid-level engineers wait days for answers.", "Best leadership response?", [
-        ["Ask the architects to work longer hours this quarter.", 0, "Burns out your most critical people and fixes nothing."],
-        ["Delegate the decision, not just the task: define which decisions mid-levels own within guardrails.", 100, "Builds capability and removes the bottleneck at the same time."],
-        ["Create another approval layer to filter escalations.", 10, "Adds bureaucracy to a capacity problem."],
-        ["Hire two more senior architects.", 40, "Adds capacity, but preserves the dependency on a few heroes."]
+        ["Hire two more senior architects, so escalations are spread across five people instead of three.", 40, "Adds capacity, but preserves the dependency on a few heroes."],
+        ["Define which design decisions mid-levels own within guardrails, with architects reviewing only high-risk ones.", 100, "Delegates the decision, not just the task: builds capability and removes the bottleneck at the same time."],
+        ["Have a lead engineer triage escalations first, so only the important ones reach the architects.", 20, "Adds a layer to a capacity problem, and mid-levels still can't decide anything themselves."],
+        ["Set up twice-weekly architecture office hours, so engineers can batch their questions instead of waiting days for a reply.", 30, "More predictable, but decisions still wait on the same three people."]
       ], 0),
       mcq("ppl-1b", "The hidden failing test", "You discover a data scientist on your marketing-analytics team knew for two weeks that the customer-segmentation model was failing its evaluation, but didn't raise it, fearing blame before the CMO's demo.", "What's your most important response?", [
         ["Fix the model, then talk openly with the team about why it wasn't raised, and visibly thank people who raise risks early.", 100, "Addresses the cause: fear. Problems surface sooner next time."],
         ["Fix the model and have a private, firm conversation with the data scientist about their duty to escalate.", 35, "Accountability matters, but it reinforces the fear that caused the silence."],
-        ["Add an automated evaluation dashboard, so failing results reach leadership without relying on people.", 45, "Adds visibility, but not safety. People will still hesitate to own bad news."],
+        ["Add an automated evaluation dashboard, so failing results reach leadership directly without relying on anyone to raise them.", 45, "Adds visibility, but not safety. People will still hesitate to own bad news."],
         ["Postpone the CMO demo and keep the issue within the team to protect them from blame.", 15, "Shields people today, but teaches them that problems should be hidden from leadership."]
       ], 2),
       bw("ppl-2a", "The hero who won't let go", "Your best principal architect reviews every design personally and rewrites others' work. Quality is high, but the team isn't growing and two mid-levels have resigned.", "Choose the BEST and the WORST move.", [
@@ -471,14 +471,14 @@ window.Arena = window.Arena || {};
     ],
     scenarios: [
       mcq("stk-1a", "The steering committee vote", "You need approval for a $3M customer-data and AI platform investment at Thursday's steering committee. Finance and Risk haven't seen the proposal yet.", "Best preparation?", [
-        ["Present it on Thursday and let the quality of the case speak.", 20, "Surprising Finance and Risk in a public forum invites defensive objections."],
-        ["Let's pre-wire the decision before we present it: walk Finance and Risk through it one-to-one this week and fold in their concerns.", 100, "Turns potential objectors into co-authors before the formal decision."],
-        ["Ask the CEO to back it in the meeting.", 35, "Sponsor support helps, but using it to override peers creates resentment."],
-        ["Email the deck to everyone the night before.", 30, "Information isn't engagement; most won't read it."]
+        ["Meet Finance and Risk one-to-one this week, walk them through the case and fold their concerns into Thursday's version.", 100, "Pre-wires the decision: turns potential objectors into co-authors before the formal meeting."],
+        ["Circulate the full deck to all committee members two days early, with an invitation to send any questions before Thursday.", 35, "Better than a surprise, but information isn't engagement. Most won't read it, and objections still land in the room."],
+        ["Brief the CEO beforehand and ask them to voice support early in the meeting.", 30, "Sponsor support helps, but using it to override peers creates resentment."],
+        ["Strengthen the financial model and add a risk appendix, so the case answers every objection on Thursday.", 20, "A stronger document still surprises Finance and Risk in a public forum, which invites defensive objections."]
       ], 0),
       mcq("stk-1b", "The late veto", "Three weeks before launch, Legal blocks your hotel group's customer-facing AI booking assistant over guest data-retention concerns nobody had raised.", "What's the leadership lesson for next time?", [
         ["Add a formal legal sign-off gate four weeks before every launch, so concerns surface with time to fix them.", 35, "Earlier than three weeks, but still late. Veto holders need to shape the design, not just approve it."],
-        ["At kickoff, map who must be comfortable for this to go live, and involve Legal, Privacy and Procurement from week one.", 100, "Maps hidden veto holders early, when their input is cheap."],
+        ["At kickoff, map who must be comfortable for this to go live, and involve Legal and Privacy from week one.", 100, "Maps hidden veto holders early, when their input is cheap."],
         ["Build a larger buffer into launch dates for late-stage compliance reviews.", 25, "Treats the symptom, not the cause."],
         ["Agree up front that the business sponsor will resolve any functional objections at executive level.", 10, "Plans to overrule rather than include, which creates regulatory risk and lasting friction."]
       ], 2),
