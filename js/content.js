@@ -36,10 +36,10 @@ window.Arena = window.Arena || {};
         ["We can discuss the business problem after the pilot.", 0, "Reverses the logic: the pilot can't prove anything if the problem is undefined."]
       ], 0),
       mcq("str-1b", "Pilot euphoria", "A predictive-maintenance pilot on two production lines cut unplanned downtime by 30% over three weeks. The COO wants to commit to a 12-plant global rollout at next week's board meeting.", "Which response best protects both momentum and credibility?", [
-        ["Great, let's announce it. The numbers speak for themselves.", 5, "Three weeks on two lines rarely represents other equipment types, older plants, sensor quality or seasonal load."],
-        ["Let's make the uncertainty explicit before we make the commitment: here's what we know, and what a staged rollout would prove next.", 100, "Keeps the win visible while making the open questions explicit and turning them into a plan."],
-        ["We need another six months of piloting before saying anything to the board.", 25, "Over-corrects. It kills momentum, and the COO will route around you."],
-        ["Let the board decide; it's their call.", 15, "Abdicates your advisory role exactly when your judgement matters most."]
+        ["Take it to the board as a proven result and ask for funding for all 12 plants, with a central team ready to resolve issues as they arise.", 10, "Treats three weeks on two lines as proof. Older plants, other equipment and sensor quality will surface problems publicly, after the commitment."],
+        ["Extend the pilot on the same two lines for another quarter, so the board sees a longer track record before anyone commits.", 35, "Feels prudent, but more time on the same lines doesn't test other equipment or plants. It delays without reducing the real uncertainty."],
+        ["Present it as a strong early signal and propose a staged rollout: three dissimilar plants next, then the rest if the gains hold.", 100, "Keeps the win visible, makes the uncertainty explicit, and turns it into a plan the board can fund with confidence."],
+        ["Share the results with the board and let them set the pace of rollout, since the investment decision is ultimately theirs.", 20, "Sounds respectful, but abdicates your advisory role exactly when your judgement matters most."]
       ], 1),
       bw("str-2a", "Three asks, capacity for one", "At a consumer-goods company, the executive committee wants three AI initiatives launched this quarter: demand forecasting for supply chain, GenAI marketing content, and an HR employee-service copilot. Your specialist team can deliver one at enterprise quality. Each sponsor says theirs is the most urgent.", "Choose the BEST and the WORST move.", [
         ["Run all three at reduced scope so every sponsor gets something.", "mid", "It keeps the peace, but it spreads thin expertise across three mediocre outcomes. That's a hidden trade-off, not a decision."],
@@ -99,10 +99,10 @@ window.Arena = window.Arena || {};
         ["My team will own the savings.", 20, "Well-intentioned, but the AI team rarely controls the headcount, process or budget that turns automation into savings."]
       ], 0),
       mcq("val-1b", "Deferred twice", "An AI markdown-optimisation initiative at a fashion retailer has been deferred for two budget cycles because 'other priorities were more urgent'. Excess markdowns and end-of-season write-offs are estimated at $600K a month.", "Which framing best reopens the decision?", [
-        ["We should push harder; it's a good idea.", 10, "Enthusiasm isn't an argument a CFO can act on."],
-        ["The cost of delay deserves a place in the business case: two deferrals have already cost us roughly $14M.", 100, "Converts inaction into a visible cost and changes the comparison from 'spend vs. no spend'."],
-        ["Let's wait for next year's planning cycle.", 0, "Accepts the default that delay is free."],
-        ["We could do a cheaper, smaller version.", 45, "Might help later, but it doesn't address why the decision keeps slipping."]
+        ["Resubmit the business case with a more conservative ROI estimate, so it's easier for the committee to approve this time.", 30, "A smaller number doesn't change why it keeps losing: the committee treats delay as free."],
+        ["Propose a low-cost pilot in two categories, so the committee can say yes without a major budget commitment.", 50, "Lowers the barrier, but leaves the real comparison untouched. It can slip again as a 'nice to have'."],
+        ["Ask the CEO to sponsor it directly, so it stops competing with other priorities in the budget process.", 15, "Uses hierarchy instead of a better argument. The case still doesn't stand on its own."],
+        ["Show what waiting has already cost, about $600K a month in avoidable markdowns, and compare the investment to that rather than to zero.", 100, "Converts inaction into a visible cost and changes the comparison from 'spend vs. no spend'."]
       ], 3),
       bw("val-2a", "Three pilots, one with proof", "At an e-commerce business, three AI pilots show strong technical results: dynamic pricing, a customer-churn model and a product-description generator. Only one (dynamic pricing) has demonstrated measurable margin improvement. The CFO wants ROI proof. All three sponsors want scale-up funding.", "Choose the BEST and the WORST move.", [
         ["Fund all three at scale; technical success suggests business value will follow.", "worst", "It conflates technical feasibility with value capture, which is exactly what CFOs distrust."],
@@ -162,10 +162,10 @@ window.Arena = window.Arena || {};
         ["Exclude promotional and new products from the model permanently.", 45, "A reasonable interim guardrail, but 'permanently' gives up value without testing."]
       ], 1),
       mcq("rig-1b", "The 8% uplift", "At a telecom operator, your team reports that the new subscriber-churn model is '8% more accurate' than the old one. You learn it was tested on the last 3 months; the old model's figure comes from a 2-year-old report.", "What do you say?", [
-        ["Excellent, let's present it to the board.", 0, "You'd be presenting an apples-to-oranges comparison as a result."],
-        ["A result is only as credible as the comparison behind it. Let's re-score both models on the same recent holdout.", 100, "A fair baseline is what turns a claim into evidence."],
-        ["Accuracy is the wrong metric anyway.", 40, "Possibly true, but it dodges the immediate flaw: the comparison itself."],
-        ["Let's ask the vendor to validate.", 20, "Outsources a basic scientific check you should own."]
+        ["Re-score the old model on the same recent three months, so both are compared on identical data before we report anything.", 100, "A fair baseline is what turns a claim into evidence."],
+        ["Present the 8% uplift to the board, with a note that the baseline comes from an earlier report.", 20, "A footnote doesn't fix an apples-to-oranges comparison. You'd still be presenting it as a result."],
+        ["Switch the headline metric to subscribers retained per month, since accuracy means little to the business.", 45, "A better business metric is worth having, but it dodges the immediate flaw: the comparison itself."],
+        ["Ask the vendor who built the old model to confirm their original accuracy figure is still valid.", 15, "Outsources a basic check you should own, and an old figure on old data still isn't comparable."]
       ], 0),
       bw("rig-2a", "The explainability revolt", "Hiring managers refuse to use an AI candidate-matching model, saying 'we can't defend a ranking we don't understand' to candidates and HR business partners. Usage is at 12% after 2 months.", "Choose the BEST and the WORST move.", [
         ["Mandate usage through recruiting KPIs.", "worst", "Forced adoption of a tool people don't trust leads to gaming and quiet workarounds, and the fairness risk stays unmanaged."],
@@ -225,10 +225,10 @@ window.Arena = window.Arena || {};
         ["Pick the best unit's approach and copy it everywhere.", 35, "Better than nothing, but still uniformity by another name."]
       ], 3),
       mcq("ent-1b", "Six pilots, no change", "At an industrial manufacturer, you have six successful AI pilots (quality inspection, procurement, field service and more), all celebrated in internal newsletters. Two years in, operating margin and order-to-delivery times haven't changed.", "What message do you bring to the executive team?", [
-        ["Let's run six more pilots to find bigger wins.", 5, "More pilots compound the problem: activity without integration."],
-        ["A portfolio of successful pilots is not the same as enterprise transformation. We need to industrialise two of them into core workflows.", 100, "Names the gap honestly and points to the integration work that creates value."],
-        ["The pilots were successful; the KPIs will move eventually.", 10, "Wishful thinking. Pilots rarely scale themselves."],
-        ["We need a bigger AI team.", 30, "Capacity may be part of it, but the gap is integration and adoption, not headcount."]
+        ["The pilots work; what's missing is adoption. Let's run a communication campaign so business units understand and use them.", 25, "Treats a structural integration gap as an awareness problem."],
+        ["Successful pilots aren't transformation. Let's pick the two with the biggest margin impact and rebuild those workflows around them.", 100, "Names the gap honestly and focuses on the integration work that creates value."],
+        ["Let's set up an AI centre of excellence to standardise tooling across all six pilots before we scale any of them.", 40, "Standardisation helps later, but it adds a layer before anything reaches core operations."],
+        ["Let's scale all six pilots across every plant at once, so the combined impact finally shows up in the numbers.", 15, "Spreads effort across six rollouts and repeats the problem at larger scale: activity without integration."]
       ], 4),
       bw("ent-2a", "Agent sprawl", "An audit finds 40+ AI agents built by sales, marketing and operations teams over 9 months, with no central inventory, inconsistent logging and three that can update customer records in the CRM.", "Choose the BEST and the WORST move.", [
         ["Shut down all business-built agents until IT rebuilds them.", "worst", "It destroys trust and value, and teams will rebuild in the shadows."],
@@ -288,10 +288,10 @@ window.Arena = window.Arena || {};
         ["Frankly, that framework is a poor choice.", 25, "May be true, but you've made it personal and lost the room."]
       ], 0),
       mcq("inf-1b", "The panic request", "After a rival airline's press release about its 'AI travel concierge', your CEO asks for 'a customer-facing GenAI chatbot live in 6 weeks'.", "Best response?", [
-        ["Yes, we'll make it happen.", 15, "Responsive, but you may ship something risky to customers to answer a press release."],
-        ["Let's separate the urgency of the problem from the urgency of the proposed solution. What customer outcome are we responding to?", 100, "Respects the urgency while testing whether a chatbot is the right answer."],
-        ["Six weeks is impossible.", 10, "A flat 'no' without an alternative undermines your influence."],
-        ["Let's wait to see if the competitor's launch succeeds.", 30, "Measured, but sounds passive to an anxious CEO."]
+        ["Agree to six weeks, but limit the chatbot to FAQs so the risk to customers stays low.", 40, "Contains the risk, but commits to a solution before checking which customer problem the CEO is reacting to."],
+        ["Commission a competitive analysis of the rival's concierge and come back in a month with options.", 25, "Thorough, but sounds slow and passive to an anxious CEO."],
+        ["Explain that six weeks isn't realistic for a customer-facing system, and plan it properly for next year's roadmap.", 10, "A flat 'no' with a distant date undermines your influence."],
+        ["Pin down the customer problem first (rebooking, delays?), then bring a six-week plan for the fastest safe way to address it.", 100, "Respects the urgency while testing whether a chatbot is the right answer."]
       ], 3),
       bw("inf-2a", "The client CTO's favourite", "You're advising a hospital network. The client CTO is strongly advocating a specific LLM platform for clinical documentation and patient scheduling. Business leaders are unsure about ROI and complexity. The meeting is turning into a vendor debate.", "Choose the BEST and the WORST move.", [
         ["Agree with the CTO; they're the client's technology authority.", "worst", "Sycophancy. You lose your independence and the business leaders' trust."],
@@ -351,10 +351,10 @@ window.Arena = window.Arena || {};
         ["Push go-live by a month to be safe.", 35, "Maybe needed, but without acting on the dependencies, the new date will slip too."]
       ], 0),
       mcq("exe-1b", "Three-week reviews", "Every architecture review takes about 3 weeks because nobody is sure who can approve what. The PMO proposes a weekly cross-team sync.", "Your response?", [
-        ["Good idea, let's add the sync.", 15, "Adds coordination cost and leaves the root cause untouched."],
-        ["Let's address the source of friction rather than add another layer of coordination: clarify decision rights by risk tier.", 100, "Fixes the underlying problem: unclear authority."],
-        ["Escalate every review to the CTO.", 5, "Creates a bigger bottleneck."],
-        ["Skip reviews for low-risk changes.", 55, "Part of the right answer, but it needs to be formalised as decision rights, not ad hoc skipping."]
+        ["Add the weekly sync, but cap it at 30 minutes with a strict agenda so it doesn't become another drain.", 25, "A tighter meeting is still more coordination. The root cause, unclear authority, remains."],
+        ["Let teams skip review for low-risk changes and keep the full review for everything else.", 55, "Part of the right answer, but without defined decision rights 'low risk' becomes ad hoc."],
+        ["Define who can approve what by risk tier, so most decisions are made by teams and only high-risk ones go to review.", 100, "Fixes the underlying problem: unclear decision rights."],
+        ["Have the CTO chair the reviews, so decisions get made in the room rather than bouncing between teams.", 10, "Faster decisions in the room, but it creates a single bottleneck at the top."]
       ], 1),
       bw("exe-2a", "The workaround that stayed", "Six months ago, your e-commerce team added manual review of AI-generated product descriptions and marketing copy as a 'temporary' fix. It now consumes 4 FTEs and nobody has a plan to remove it.", "Choose the BEST and the WORST move.", [
         ["Keep it; it's working and reduces risk.", "worst", "A temporary workaround has become an unplanned operating model with a growing cost."],
@@ -414,10 +414,10 @@ window.Arena = window.Arena || {};
         ["Hire two more senior architects.", 40, "Adds capacity, but preserves the dependency on a few heroes."]
       ], 0),
       mcq("ppl-1b", "The hidden failing test", "You discover a data scientist on your marketing-analytics team knew for two weeks that the customer-segmentation model was failing its evaluation, but didn't raise it, fearing blame before the CMO's demo.", "What's your most important response?", [
-        ["Issue a formal warning to set an example.", 10, "Guarantees the next problem will also be hidden."],
-        ["Fix the issue, then make it safe to surface problems early: thank people who raise risks and review this as a process gap.", 100, "Addresses the cause: fear. Problems surface sooner next time."],
-        ["Say nothing; it was a one-off.", 15, "Misses a culture signal."],
-        ["Require daily reporting of all evaluation results.", 35, "Adds visibility, but not safety. People can still report selectively."]
+        ["Fix the model, then talk openly with the team about why it wasn't raised, and visibly thank people who raise risks early.", 100, "Addresses the cause: fear. Problems surface sooner next time."],
+        ["Fix the model and have a private, firm conversation with the data scientist about their duty to escalate.", 35, "Accountability matters, but it reinforces the fear that caused the silence."],
+        ["Add an automated evaluation dashboard, so failing results reach leadership without relying on people.", 45, "Adds visibility, but not safety. People will still hesitate to own bad news."],
+        ["Postpone the CMO demo and keep the issue within the team to protect them from blame.", 15, "Shields people today, but teaches them that problems should be hidden from leadership."]
       ], 2),
       bw("ppl-2a", "The hero who won't let go", "Your best principal architect reviews every design personally and rewrites others' work. Quality is high, but the team isn't growing and two mid-levels have resigned.", "Choose the BEST and the WORST move.", [
         ["Leave it; quality matters most.", "worst", "Short-term quality, long-term fragility. You're losing the next generation."],
@@ -477,10 +477,10 @@ window.Arena = window.Arena || {};
         ["Email the deck to everyone the night before.", 30, "Information isn't engagement; most won't read it."]
       ], 0),
       mcq("stk-1b", "The late veto", "Three weeks before launch, Legal blocks your hotel group's customer-facing AI booking assistant over guest data-retention concerns nobody had raised.", "What's the leadership lesson for next time?", [
-        ["Legal is always a blocker; escalate faster.", 5, "Blames the function and guarantees future friction."],
-        ["Ask 'who else needs to be comfortable with this before it can move?' at kickoff, and engage Legal, Privacy and Procurement from week one.", 100, "Maps hidden veto holders early, when their input is cheap."],
-        ["Build more buffer into launch dates.", 30, "Treats the symptom, not the cause."],
-        ["Have the business sponsor overrule Legal.", 0, "Creates real regulatory risk and a lasting enemy."]
+        ["Add a formal legal sign-off gate four weeks before every launch, so concerns surface with time to fix them.", 35, "Earlier than three weeks, but still late. Veto holders need to shape the design, not just approve it."],
+        ["At kickoff, map who must be comfortable for this to go live, and involve Legal, Privacy and Procurement from week one.", 100, "Maps hidden veto holders early, when their input is cheap."],
+        ["Build a larger buffer into launch dates for late-stage compliance reviews.", 25, "Treats the symptom, not the cause."],
+        ["Agree up front that the business sponsor will resolve any functional objections at executive level.", 10, "Plans to overrule rather than include, which creates regulatory risk and lasting friction."]
       ], 2),
       bw("stk-2a", "The peer competing for your budget", "The Chief Data Officer, your peer, is pitching to the CFO that GenAI should sit under data, which would move half your budget. You hear it second-hand.", "Choose the BEST and the WORST move.", [
         ["Go to the CFO first to discredit the proposal.", "worst", "Turns a peer into an adversary and makes you look territorial."],

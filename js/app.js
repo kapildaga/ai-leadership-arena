@@ -9,7 +9,7 @@ window.Arena = window.Arena || {};
   const initials = n => (n || "?").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
   const LETTERS = "ABCDEFGH";
 
-  const S = { meta: null, data: null, view: "profiles", params: {} };
+  const S = { meta: null, data: null, view: null, params: {}, stack: [] };
 
   /* ---------- Utilities ---------- */
   let toastTimer;
@@ -80,7 +80,43 @@ window.Arena = window.Arena || {};
   const avgMastery = d => Math.round(C.tracks.reduce((s, t) => s + d.mastery[t.id], 0) / C.tracks.length);
 
   /* ---------- Navigation ---------- */
-  function go(view, params) { S.view = view; S.params = params || {}; render(); window.scrollTo(0, 0); }
+  /** Navigates to a view. The previous view is remembered for Back unless noPush is set. */
+  function go(view, params, noPush) {
+    if (!noPush && S.view && (S.view !== view || JSON.stringify(S.params) !== JSON.stringify(params || {}))) {
+      S.stack.push({ view: S.view, params: S.params }); if (S.stack.length > 30) S.stack.shift();
+    }
+    S.view = view; S.params = params || {}; render(); window.scrollTo(0, 0);
+  }
+  /** Back: return to the previous screen, skipping ones that no longer apply. */
+  function goBack() {
+    while (S.stack.length) {
+      const e = S.stack.pop();
+      if (S.data && ["profiles", "lock"].includes(e.view)) continue;
+      if (!S.data && !["welcome", "profiles"].includes(e.view)) continue;
+      if (e.view === "play" && !(S.data.inProgress)) continue;
+      if (e.view === S.view && JSON.stringify(e.params) === JSON.stringify(S.params)) continue;
+      return go(e.view, e.params, true);
+    }
+    goHome();
+  }
+  function goHome() { if (S.data) save(); S.stack = []; go(S.data ? "home" : "welcome", {}, true); }
+
+  /** Slim Home / Back / Next bar shown at the top of each screen. nav: { back: fn|false, backLabel, next: {label, target|fn} } */
+  function navStrip(nav) {
+    const onHome = S.data ? S.view === "home" : S.view === "welcome";
+    const hasBack = typeof nav.back === "function" || (nav.back !== false && S.stack.length > 0);
+    const homeBtn = !onHome && nav.home !== false ? `<button class="nav-btn" id="navHome">⌂ Home</button>` : "";
+    const backBtn = hasBack ? `<button class="nav-btn" id="navBack">← ${esc(nav.backLabel || "Back")}</button>` : "";
+    const nx = nav.next;
+    const nextBtn = nx ? `<button class="nav-btn next" id="navNext" ${nx.disabled ? "disabled" : ""} title="${esc(nx.hint || "")}">${esc(nx.label || "Next")} →</button>` : "";
+    if (!homeBtn && !backBtn && !nextBtn) return "";
+    return `<div class="navstrip"><div class="row" style="gap:8px">${homeBtn}${backBtn}</div>${nextBtn}</div>`;
+  }
+  function bindNav(nav) {
+    const h = $("#navHome"); h && (h.onclick = goHome);
+    const b = $("#navBack"); b && (b.onclick = () => typeof nav.back === "function" ? nav.back() : goBack());
+    const n = $("#navNext"); n && (n.onclick = () => { const nx = nav.next; if (nx.fn) nx.fn(); else { const t = $(nx.target); t && t.click(); } });
+  }
 
   function render() {
     const loggedIn = !!S.data && !["profiles", "lock"].includes(S.view);
@@ -93,7 +129,9 @@ window.Arena = window.Arena || {};
     }
     const v = VIEWS[S.view] || VIEWS.home;
     const out = v();
-    $("#app").innerHTML = out.html;
+    const nav = out.nav === false ? null : (out.nav || {});
+    $("#app").innerHTML = (nav ? navStrip(nav) : "") + out.html;
+    nav && bindNav(nav);
     out.bind && out.bind();
   }
 
@@ -103,10 +141,11 @@ window.Arena = window.Arena || {};
     S.meta = meta; S.data = ST.loadData(meta.id);
     if (intent === "arena" && !S.data.calibrated && !S.data.attempts) S.data.calibrated = true;
     ST.startSession(meta.id); save();
-    if (!S.data.calibrated) go("calibrate");
-    else go("home");
+    S.stack = [];
+    if (!S.data.calibrated) go("calibrate", {}, true);
+    else go("home", {}, true);
   }
-  function logout() { save(); ST.endSession(); S.meta = null; S.data = null; go("profiles"); }
+  function logout() { save(); ST.endSession(); S.meta = null; S.data = null; S.stack = []; go("profiles", {}, true); }
 
   /* ======================= VIEWS ======================= */
   const VIEWS = {};
@@ -115,7 +154,7 @@ window.Arena = window.Arena || {};
   VIEWS.welcome = () => {
     const inApp = !!S.data;
     const hidden = !!ST.getSettings().hideWelcome;
-    const choices = inApp
+    const choices = inApp && S.data.calibrated
       ? `<div class="row" style="justify-content:center"><button class="primary teal" id="wlBack">Back to my dashboard</button></div>`
       : `<h3>Ready to step in?</h3>
         <p class="sub">Choose how you'd like to begin. Your progress is saved in this browser.</p>
@@ -134,7 +173,9 @@ window.Arena = window.Arena || {};
             <div class="go">Enter the Arena →</div>
           </button>
         </div>
-        <label class="wl-skip"><input type="checkbox" id="wlHide" ${hidden ? "checked" : ""}> Don't show this welcome again</label>`;
+        ${inApp ? "" : `<label class="wl-skip"><input type="checkbox" id="wlHide" ${hidden ? "checked" : ""}> Don't show this welcome again</label>`}`;
+    const nav = inApp ? (S.data.calibrated ? {} : { next: { label: "Calibrate", fn: () => go("calibrate") } })
+                      : { next: { label: "Next", fn: () => go("profiles", { intent: "calibrate" }) } };
     return { html: `
       <div class="wl">
         <section class="wl-hero">
@@ -170,10 +211,15 @@ window.Arena = window.Arena || {};
         </article>
         <section class="wl-start">${choices}</section>
       </div>`,
+      nav,
       bind() {
-        if (inApp) { $("#wlBack").onclick = () => go("home"); return; }
-        $("#wlHide").onchange = e => { const s = ST.getSettings(); s.hideWelcome = e.target.checked; ST.saveSettings(s); };
-        $$(".wl-choice").forEach(b => b.onclick = () => go("profiles", { intent: b.dataset.intent }));
+        const wb = $("#wlBack"); if (wb) { wb.onclick = goHome; return; }
+        const hc = $("#wlHide"); hc && (hc.onchange = e => { const s = ST.getSettings(); s.hideWelcome = e.target.checked; ST.saveSettings(s); });
+        $$(".wl-choice").forEach(b => b.onclick = () => {
+          if (!inApp) return go("profiles", { intent: b.dataset.intent });
+          if (b.dataset.intent === "calibrate") return go("calibrate");
+          S.data.calibrated = true; save(); goHome();
+        });
       } };
   };
 
@@ -229,7 +275,7 @@ window.Arena = window.Arena || {};
   };
 
   /* ---------- Lock ---------- */
-  VIEWS.lock = () => ({ html: `
+  VIEWS.lock = () => ({ nav: false, html: `
     <div class="center-wrap" style="max-width:420px"><div class="panel">
       <div class="kicker">Session locked</div><h2>Welcome back, ${esc(S.meta.name)}</h2>
       <p class="muted small">You were idle for more than ${ST.SESSION_TTL_MIN} minutes. Your progress is saved.</p>
@@ -245,7 +291,7 @@ window.Arena = window.Arena || {};
   /* ---------- Calibration intro ---------- */
   VIEWS.calibrate = () => {
     if (S.data.inProgress && S.data.inProgress.mode === "calibration") return VIEWS.play();
-    return { html: `
+    return { nav: { back: () => go("welcome"), next: { label: "Start calibration", target: "#startCal" } }, html: `
       <div class="player"><div class="panel">
         <div class="kicker">Step 1 · Calibration</div>
         <h2>Let's find your starting level</h2>
@@ -267,7 +313,7 @@ window.Arena = window.Arena || {};
     const drillDone = d.lastDrillDay === ST.today();
     const recent = d.history.slice(-5).reverse();
     const firstName = esc(S.meta.name.split(" ")[0]);
-    return { html: `
+    return { nav: { back: false, next: { label: "Next best practice", target: "#startRec" } }, html: `
       <header class="hero">
         <div class="eyebrow">${esc(S.meta.role || "AI leader")} · ${esc(lv.name)}</div>
         <h1>${d.attempts ? `Welcome back, ${firstName}` : `Let's begin, ${firstName}`}</h1>
@@ -504,7 +550,20 @@ window.Arena = window.Arena || {};
     if (ip.mode === "calibration") ctx = `<div class="spread mb"><span class="kicker">Calibration · ${ip.calib.idx + 1} of ${C.calibration.length}</span><span class="small muted">${esc(t.name)}</span></div><div class="steps mb">${C.calibration.map((_, i) => `<i class="${i < ip.calib.idx ? "done" : i === ip.calib.idx ? "now" : ""}"></i>`).join("")}</div>`;
     const R = { mcq: playMcq, bestworst: playBW, branch: playBranch, freetext: playFree }[s.type];
     const body = R(s, st, ip);
-    return { html: `<div class="player">${ctx}<div class="panel">
+    // Nav: Home/Back keep the attempt saved for Resume; Next mirrors the screen's own "next" button.
+    const nav = {};
+    if (ip.mode === "calibration") {
+      nav.backLabel = ip.calib.idx > 0 ? "Previous question" : "Back";
+      nav.back = () => {
+        if (ip.calib.idx > 0) { ip.calib.idx -= 1; ip.scenarioId = C.calibration[ip.calib.idx].id; ip.st = {}; save(); render(); window.scrollTo(0, 0); }
+        else { S.data.inProgress = null; save(); go("calibrate", {}, true); }
+      };
+    }
+    const nextTarget = st.done ? (ip.mode === "calibration" ? "#calNext" : ip.mode === "drill" ? "#nextItem" : "#nextRec")
+                     : (s.type === "branch" && st.showing ? "#brNext" : null);
+    const nextLabel = st.done ? (ip.mode === "calibration" ? (ip.calib.idx >= C.calibration.length - 1 ? "See my profile" : "Next question") : ip.mode === "drill" ? "Next item" : "Next scenario") : "Next";
+    nav.next = { label: nextLabel, target: nextTarget, disabled: !nextTarget, hint: nextTarget ? "" : "Answer to continue" };
+    return { nav, html: `<div class="player">${ctx}<div class="panel">
       <div class="scenario-head"><span class="small muted">${t.icon} ${esc(t.name)}</span><span class="row" style="gap:6px"><span class="tag gray">${esc(s.industry)}</span>${tierTag(s.tier)}</span></div>
       <h2>${esc(s.title)}</h2>
       <div class="situation">${esc(s.situation)}${s.cast ? `<div class="cast">${s.cast.map(c => `<span>${esc(c)}</span>`).join("")}</div>` : ""}</div>
@@ -726,7 +785,7 @@ window.Arena = window.Arena || {};
       <table class="mt"><tbody>${r.map(x => { const s = C.byId[x.id]; return `<tr><td>${esc(s.title)}<div class="small muted">${esc(C.track(s.track).short)}</div></td><td>${tierTag(s.tier)}</td><td><b>${x.score}</b></td></tr>`; }).join("")}</tbody></table>
       ${(ip.drill.events || []).map(e => `<div class="event badge">${esc(e.text)}</div>`).join("")}
       <div class="row mt"><button class="primary" id="dDone">Back to dashboard</button></div>
-    </div></div>`, bind() { $("#dDone").onclick = () => { S.data.inProgress = null; save(); go("home"); }; } };
+    </div></div>`, nav: { back: false, next: { label: "Dashboard", target: "#dDone" } }, bind() { $("#dDone").onclick = () => { S.data.inProgress = null; save(); go("home"); }; } };
   }
 
   function calibrationSummary() {
@@ -736,7 +795,7 @@ window.Arena = window.Arena || {};
       <p class="muted">Each track starts at the tier your judgement suggests. From here the Arena adapts with every answer: harder when you're strong, a step back with targeted review when something isn't landing.</p>
       <div class="grid g2 mt"><div>${radar(d.mastery, 300)}</div><div><table><tbody>${C.tracks.map(t => `<tr><td>${t.icon} ${esc(t.short)}</td><td>${tierTag(d.tracks[t.id].currentTier)}</td></tr>`).join("")}</tbody></table></div></div>
       <div class="row mt"><button class="primary teal" id="calDone">Go to my dashboard</button></div>
-    </div></div>`, bind() { $("#calDone").onclick = () => { S.data.inProgress = null; save(); go("home"); }; } };
+    </div></div>`, nav: { back: false, next: { label: "Go to dashboard", target: "#calDone" } }, bind() { $("#calDone").onclick = () => { S.data.inProgress = null; save(); go("home"); }; } };
   }
 
   /* ======================= BOOT ======================= */
